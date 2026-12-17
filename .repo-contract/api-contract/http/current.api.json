@@ -1,0 +1,1892 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.0",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@maverickcer/error-cap!",
+  "docComment": "",
+  "name": "@maverickcer/error-cap",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@maverickcer/error-cap!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!fromProblemDetails:function(1)",
+          "docComment": "/**\n * Turns a received problem body back into an error. The body is untrusted: all published text comes from the local\n * definition that matches `code`; `detail`, `title` and every extension are never copied into `public`. A parameter is\n * kept only when the definition declares it and the value fits.\n * An unmatched or missing code gives `CORE.UNKNOWN`, with the remote code in `diagnostics.originalCode` when it matches\n * the code grammar. `retryable` is read when it is a boolean, `retryAfterSeconds` when it is a safe integer up to one\n * year. Field problems keep identifier path segments (any other shows as `?`) and a listed code.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param body - A parsed response body.\n *\n * @param sources - The definitions or catalogs that may match the body's code. The `CORE` definitions always do.\n *\n * @returns A built error. It never throws.\n *\n * @example\n * ```ts\n * import { fromProblemDetails } from \"@maverickcer/error-cap\"\n *\n * const error = fromProblemDetails({ code: \"CORE.TIMEOUT\", status: 504 })\n * error.identity.code // \"CORE.TIMEOUT\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function fromProblemDetails(body: "
+            },
+            {
+              "kind": "Content",
+              "text": "unknown"
+            },
+            {
+              "kind": "Content",
+              "text": ", sources?: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "DefinitionSource",
+              "canonicalReference": "@maverickcer/error-cap!~DefinitionSource:type"
+            },
+            {
+              "kind": "Content",
+              "text": "[]"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/problem-details/problem-details.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 7,
+            "endIndex": 8
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "body",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "sources",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 6
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "fromProblemDetails"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!HttpResponseDescriptor:interface",
+          "docComment": "/**\n * A framework-neutral HTTP response: a status, headers and a public-only body. Pass the parts to your framework's response.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface HttpResponseDescriptor "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "HttpResponseDescriptor",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseDescriptor#body:member",
+              "docComment": "/**\n * The public block, the retry advice and the correlation id. Send it as JSON.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly body: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "SerializedError",
+                  "canonicalReference": "@maverickcer/error-cap!~SerializedError:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "body",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseDescriptor#headers:member",
+              "docComment": "/**\n * Header names in lower case. Always holds `content-type`, `x-content-type-options: nosniff` and a sandboxing `content-security-policy`; may hold the correlation id and `retry-after`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly headers: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Readonly",
+                  "canonicalReference": "!Readonly:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, string>>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "headers",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseDescriptor#status:member",
+              "docComment": "/**\n * The HTTP status code, an integer from 100 to 599.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly status: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "status",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions:interface",
+          "docComment": "/**\n * Options for {@link toHttpResponse}. The `limits` and `redaction` options are the serializer's.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface HttpResponseOptions extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "Pick",
+              "canonicalReference": "!Pick:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "SerializeOptions",
+              "canonicalReference": "@maverickcer/error-cap!~SerializeOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", \"limits\" | \"redaction\">"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "HttpResponseOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#cacheControl:member",
+              "docComment": "/**\n * The `cache-control` header. A string replaces the default and `false` leaves the header out.\n *\n * @defaultValue \"no-store\"\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly cacheControl?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string | false"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "cacheControl",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#correlationHeader:member",
+              "docComment": "/**\n * Header that carries the correlation id when the error has one. The name is lower-cased.\n *\n * @defaultValue undefined, so no correlation header is sent.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly correlationHeader?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "correlationHeader",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#definitions:member",
+              "docComment": "/**\n * The definitions whose `httpStatus` gives the status when `status` is left out. The core definitions are always known.\n *\n * @defaultValue undefined, so only the core definitions are known.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly definitions?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DefinitionSource",
+                  "canonicalReference": "@maverickcer/error-cap!~DefinitionSource:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "definitions",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#retryAfter:member",
+              "docComment": "/**\n * Send `Retry-After` (whole seconds, rounded up) when the error carries `retryAfterMs`.\n *\n * @defaultValue true\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly retryAfter?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "retryAfter",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#status:member",
+              "docComment": "/**\n * The application's own policy: a number or a function of the error. A status that carries no body (1xx, 204, 205,\n * 304) or is outside 100 to 599 throws `RangeError`.\n *\n * @defaultValue undefined, so the status is the `httpStatus` of the error's definition, or 500.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly status?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number | ((error: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "NormalizedError",
+                  "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => number)"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "status",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions#strictTransportSecurity:member",
+              "docComment": "/**\n * The `strict-transport-security` header, for an app that sets it on every response.\n *\n * @defaultValue undefined, so the header is left to the server or edge.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly strictTransportSecurity?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "strictTransportSecurity",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 5
+            }
+          ]
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!httpStatusFrom:function(1)",
+          "docComment": "/**\n * The status function for `toHttpResponse` and `toProblemDetails`: each definition's `httpStatus`, with error-cap's own\n * definitions always included. A code with no status, and a value that is not a built error, gives `fallback`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param sources - Definitions or catalogs that carry `httpStatus`.\n *\n * @param fallback - The status for any other code, an integer from 100 to 599.\n *\n * @returns A function from an error to a status.\n *\n * @throws\n *\n * RangeError when `fallback` is not an integer from 100 to 599.\n *\n * @example\n * ```ts\n * import { httpStatusFrom } from \"@maverickcer/error-cap/http\"\n *\n * const status = httpStatusFrom([], 500)\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function httpStatusFrom(sources: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "DefinitionSource",
+              "canonicalReference": "@maverickcer/error-cap!~DefinitionSource:type"
+            },
+            {
+              "kind": "Content",
+              "text": "[]"
+            },
+            {
+              "kind": "Content",
+              "text": ", fallback: "
+            },
+            {
+              "kind": "Content",
+              "text": "number"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "(error: "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => number"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 7,
+            "endIndex": 10
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "sources",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "fallback",
+              "parameterTypeTokenRange": {
+                "startIndex": 5,
+                "endIndex": 6
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "httpStatusFrom"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!isProblemDetails:function(1)",
+          "docComment": "/**\n * Tells whether a value, such as a parsed response body, has the shape `toProblemDetails` builds.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs. It never throws.\n *\n * @param value - Anything.\n *\n * @returns True when the required members are present with the right types. Extra members are allowed.\n *\n * @example\n * ```ts\n * import { isProblemDetails } from \"@maverickcer/error-cap/http\"\n *\n * isProblemDetails({ status: 404 }) // false\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function isProblemDetails(value: "
+            },
+            {
+              "kind": "Content",
+              "text": "unknown"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "value",
+              "canonicalReference": "@maverickcer/error-cap!~value"
+            },
+            {
+              "kind": "Content",
+              "text": " is "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemDetails",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "value",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "isProblemDetails"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ProblemDetails:interface",
+          "docComment": "/**\n * An RFC 9457 problem details object (`application/problem+json`). Built from the client shape, so it never holds diagnostics.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ProblemDetails "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "ProblemDetails",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "IndexSignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails:index(1)",
+              "docComment": "/**\n * Members the options added.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly [extension: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": "]: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "unknown"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "releaseTag": "Public",
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "extension",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                }
+              ]
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#category:member",
+              "docComment": "/**\n * The error category, for example \"validation\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly category: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "category",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#code:member",
+              "docComment": "/**\n * The stable error code, for example \"STRIPE.RATE_LIMITED\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly code: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "code",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#detail:member",
+              "docComment": "/**\n * The public message, localized when the options carry a resolver.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly detail: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "detail",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#errors:member",
+              "docComment": "/**\n * Per-field problems, such as validation issues. Absent when the error has none.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly errors?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly {\n        readonly path: readonly (string | number)[];\n        readonly code: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProblemCode",
+                  "canonicalReference": "@maverickcer/error-cap!~ProblemCode:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n        readonly messageId?: string;\n        readonly message?: string;\n    }[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "errors",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#instance:member",
+              "docComment": "/**\n * The URI of this occurrence. Absent unless the options set `instance`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly instance?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "instance",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#messageId:member",
+              "docComment": "/**\n * The message id for the client to translate. Absent when the server localized the text.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly messageId?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "messageId",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#nextStep:member",
+              "docComment": "/**\n * The next step for the reader. Absent when the error has none.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly nextStep?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n        readonly action: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "TroubleshootingAction",
+                  "canonicalReference": "@maverickcer/error-cap!~TroubleshootingAction:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n        readonly text?: string;\n    }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "nextStep",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#parameters:member",
+              "docComment": "/**\n * The declared parameters. Absent when the error has none.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly parameters?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Readonly",
+                  "canonicalReference": "!Readonly:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ParameterValue",
+                  "canonicalReference": "@maverickcer/error-cap!~ParameterValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "parameters",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 7
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#retryable:member",
+              "docComment": "/**\n * Whether trying again can help: true, false or \"unknown\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly retryable: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "RetryMetadata",
+                  "canonicalReference": "@maverickcer/error-cap!~RetryMetadata:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[\"retryable\"]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "retryable",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#retryAfterSeconds:member",
+              "docComment": "/**\n * Seconds to wait before trying again. Absent when the error gives no delay.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly retryAfterSeconds?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "retryAfterSeconds",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#status:member",
+              "docComment": "/**\n * The HTTP status code.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly status: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "status",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#title:member",
+              "docComment": "/**\n * Always present. With \"about:blank\", the HTTP status phrase (RFC 9457 4.2.1). With a `typeBase`, the definition's\n * `title` when `definitions` holds one, else the status phrase (RFC 9457 3.1.3: stable per type).\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly title: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "title",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails#type:member",
+              "docComment": "/**\n * The problem type URI: the `typeBase` followed by the error code, or \"about:blank\" without a base.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly type: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "type",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions:interface",
+          "docComment": "/**\n * Options for {@link toProblemDetails}. The inherited options control message localization.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ProblemDetailsOptions extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ClientErrorOptions",
+              "canonicalReference": "@maverickcer/error-cap!~ClientErrorOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "ProblemDetailsOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#definitions:member",
+              "docComment": "/**\n * The definitions that hold per-type titles (used only with a `typeBase`, so the title is stable for a type) and the\n * `httpStatus` that gives the status when `status` is left out.\n *\n * @defaultValue undefined, so the title is the status phrase and only the core definitions give a status.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly definitions?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DefinitionSource",
+                  "canonicalReference": "@maverickcer/error-cap!~DefinitionSource:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "definitions",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#extensions:member",
+              "docComment": "/**\n * Extra members of the problem body. A name the body already declares, or one that is unsafe (`__proto__`,\n * `constructor`, `prototype`), throws `TypeError`.\n *\n * @defaultValue No extensions.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly extensions?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Readonly",
+                  "canonicalReference": "!Readonly:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@maverickcer/error-cap!~JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "extensions",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 7
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#instance:member",
+              "docComment": "/**\n * The `instance` URI of this occurrence, such as a request path or id. Control characters and line breaks are\n * removed and the text is cut at 2048 characters; an empty result leaves `instance` out.\n *\n * @defaultValue undefined, so `instance` is left out.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly instance?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "instance",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#status:member",
+              "docComment": "/**\n * The application's own policy: a number or a function of the error. A status that carries no body (1xx, 204, 205,\n * 304) or is outside 100 to 599 throws `RangeError`.\n *\n * @defaultValue undefined, so the status is the `httpStatus` of the error's definition (from `definitions`), or 500.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly status?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number | ((error: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "NormalizedError",
+                  "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => number)"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "status",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#titles:member",
+              "docComment": "/**\n * Replaces the `title`. Return undefined to keep the default.\n *\n * @defaultValue undefined, so the default title applies.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly titles?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(status: number, error: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "NormalizedError",
+                  "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => string | undefined"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "titles",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions#typeBase:member",
+              "docComment": "/**\n * Prefix for the `type` URI, such as your errors page address ending in a slash. The error code is appended. Without it `type` is `about:blank`.\n *\n * @defaultValue undefined, so `type` is \"about:blank\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly typeBase?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "typeBase",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!problemDetailsSchema:var",
+          "docComment": "/**\n * The OpenAPI 3.1 schema object of the problem body {@link toProblemDetails} builds.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "problemDetailsSchema: "
+            },
+            {
+              "kind": "Reference",
+              "text": "Readonly",
+              "canonicalReference": "!Readonly:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "Record",
+              "canonicalReference": "!Record:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<string, "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonValue",
+              "canonicalReference": "@maverickcer/error-cap!~JsonValue:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">>"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "problemDetailsSchema",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 7
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ProblemResponseDescriptor:interface",
+          "docComment": "/**\n * An HTTP response carrying a problem, for any framework.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ProblemResponseDescriptor "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "ProblemResponseDescriptor",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseDescriptor#body:member",
+              "docComment": "/**\n * The problem itself. Send it as JSON.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly body: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProblemDetails",
+                  "canonicalReference": "@maverickcer/error-cap!ProblemDetails:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "body",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseDescriptor#headers:member",
+              "docComment": "/**\n * `content-type`, and `content-language` and `retry-after` when known.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly headers: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Readonly",
+                  "canonicalReference": "!Readonly:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, string>>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "headers",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseDescriptor#status:member",
+              "docComment": "/**\n * The status of the problem.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly status: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "status",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ProblemResponseOptions:interface",
+          "docComment": "/**\n * Options for {@link toProblemResponse}.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ProblemResponseOptions "
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "releaseTag": "Public",
+          "name": "ProblemResponseOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseOptions#cacheControl:member",
+              "docComment": "/**\n * The `cache-control` header. A string replaces the default and `false` leaves the header out.\n *\n * @defaultValue \"no-store\"\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly cacheControl?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string | false"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "cacheControl",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseOptions#locale:member",
+              "docComment": "/**\n * The language of the text, sent as `content-language`.\n *\n * @defaultValue undefined, so there is no `content-language` header.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly locale?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "locale",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseOptions#strictTransportSecurity:member",
+              "docComment": "/**\n * The `strict-transport-security` header, for an app that sets it on every response.\n *\n * @defaultValue undefined, so the header is left to the server or edge.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly strictTransportSecurity?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "strictTransportSecurity",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!toHttpResponse:function(1)",
+          "docComment": "/**\n * Builds a framework-neutral response description. The body holds only `schemaVersion`, `identity`, `category`,\n * `level`, `public`, `retry` and `context.correlationId`, with `groups` and `causes` empty: no other context member,\n * group, cause, aggregate child, truncation record or diagnostic. A value that is not a built error is sent as\n * `CORE.UNKNOWN`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param given - The built error to send.\n *\n * @param settings - The status policy, an optional correlation header and the serializer's limits and redaction.\n *\n * @returns A frozen descriptor with `status`, `headers` and `body`.\n *\n * @throws\n *\n * RangeError when a given status is not an integer from 100 to 599 or carries no body (1xx, 204, 205, 304).\n *\n * @example\n * ```ts\n * import { normalizeError } from \"@maverickcer/error-cap\"\n * import { toHttpResponse } from \"@maverickcer/error-cap/http\"\n *\n * const error = normalizeError(new Error(\"boom\"))\n * const response = toHttpResponse(error)\n * console.log(response.status, response.headers[\"content-type\"])\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function toHttpResponse(given: "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", settings?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "HttpResponseOptions",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "HttpResponseDescriptor",
+              "canonicalReference": "@maverickcer/error-cap!HttpResponseDescriptor:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "given",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "settings",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "toHttpResponse"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!toProblemDetails:function(1)",
+          "docComment": "/**\n * Builds RFC 9457 problem details for any HTTP framework. `title` is a stable phrase, `detail` is the public message\n * (localized when the options carry a resolver) and `nextStep` is what the reader can do. The object is built from the\n * client shape, so it never holds diagnostics. A value that is not a built error is published as `CORE.UNKNOWN`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param error - The built error to describe.\n *\n * @param settings - The status policy, the `typeBase` and `instance` URIs, extensions, titles and the message localization options.\n *\n * @returns A frozen problem details object. Send it with the content type `application/problem+json`.\n *\n * @throws\n *\n * RangeError when a given status is not an integer from 100 to 599 or carries no body (1xx, 204, 205, 304). TypeError for a reserved extension name.\n *\n * @example\n * ```ts\n * import { normalizeError } from \"@maverickcer/error-cap\"\n * import { toProblemDetails } from \"@maverickcer/error-cap/http\"\n *\n * const error = normalizeError(new Error(\"boom\"))\n * const problem = toProblemDetails(error, { instance: \"/orders/42\" })\n * console.log(problem.type, problem.status) // \"about:blank\" 500\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function toProblemDetails(error: "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", settings?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemDetailsOptions",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetailsOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemDetails",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "error",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "settings",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "toProblemDetails"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!toProblemResponse:function(1)",
+          "docComment": "/**\n * Describes the HTTP response of a problem, with the content type `application/problem+json`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param problem - A problem from `toProblemDetails`.\n *\n * @param settings - `locale` is the language of the text, sent as `content-language`; `cacheControl` replaces `no-store`.\n *\n * @returns A frozen status, headers and body.\n *\n * @throws\n *\n * TypeError when `problem` is not a problem details object. RangeError when its status carries no body.\n *\n * @example\n * ```ts\n * import { normalizeError } from \"@maverickcer/error-cap\"\n * import { toProblemDetails, toProblemResponse } from \"@maverickcer/error-cap/http\"\n *\n * const problem = toProblemDetails(normalizeError(new Error(\"boom\")))\n * const { status, headers, body } = toProblemResponse(problem)\n * const response = new Response(JSON.stringify(body), { status, headers })\n * ```\n *\n * @defaultValue options `{}`, so there is no `content-language` header.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function toProblemResponse(problem: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemDetails",
+              "canonicalReference": "@maverickcer/error-cap!ProblemDetails:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", settings?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemResponseOptions",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ProblemResponseDescriptor",
+              "canonicalReference": "@maverickcer/error-cap!ProblemResponseDescriptor:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/http/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "problem",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "settings",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "toProblemResponse"
+        }
+      ]
+    }
+  ]
+}

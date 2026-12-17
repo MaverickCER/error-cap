@@ -1,0 +1,29 @@
+# Publishes the documentation site on every push to main: the error pages, the API reference, and the figures the
+# coverage and mutation badges read. It calls the shared deploy workflow of internal-package-contract.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: MaverickCER/internal-package-contract/.github/workflows/deploy-pages-typedoc.yml@76d1b66571db3c0970869106b3e8ac96b3cf017a # v0.21.0
+    with:
+      node-version: "24"
+      docs-script: docs:api
+      badges-script: >-
+        npm run build &&
+        npm run test:coverage &&
+        npm run size -- --json coverage/size-summary.json &&
+        npx --no-install internal-package-contract tool badges &&
+        npx --no-install internal-package-contract --checks Mutation &&
+        node node_modules/internal-package-contract/scripts/run-mutation-badge.mjs &&
+        node scripts/build-error-pages.mjs

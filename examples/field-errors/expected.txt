@@ -1,0 +1,30 @@
+VALIDATION.INVALID_INPUT
+{
+  "code": "VALIDATION.INVALID_INPUT",
+  "category": "validation",
+  "message": "Some of the information provided is not valid.",
+  "messageId": "validation.invalid_input",
+  "troubleshooting": {
+    "action": "fix-input",
+    "id": "validation.invalid_input.troubleshooting"
+  },
+  "fields": [
+    {
+      "path": [
+        "email"
+      ],
+      "code": "invalid",
+      "messageId": "validation.invalid"
+    },
+    {
+      "path": [
+        "password"
+      ],
+      "code": "invalid",
+      "messageId": "validation.invalid"
+    }
+  ],
+  "retry": {
+    "retryable": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": ["internal-package-contract/config/typedoc"],
+  "entryPoints": [
+    "src/index.ts",
+    "src/result-entry/index.ts",
+    "src/http/index.ts",
+    "src/stripe/index.ts",
+    "src/fetch/index.ts",
+    "src/database/index.ts",
+    "src/conformance/index.ts",
+    "src/standard-schema/index.ts",
+    "src/valibot/index.ts",
+    "src/tooling/index.ts",
+    "src/node/index.ts",
+    "src/docs/index.ts"
+  ],
+  "out": "docs/api",
+  "readme": "none",
+  "treatValidationWarningsAsErrors": true,
+  "intentionallyNotExported": [
+    "CommonDefinitionInput",
+    "Span",
+    "TroubleshootingInput",
+    "GuardContext",
+    "CodeCarrier"
+  ],
+  "plugin": [
+    "internal-package-contract/config/typedoc-a11y-search-label",
+    "./scripts/typedoc-minimatch.mjs"
+  ]
+}

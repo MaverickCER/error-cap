@@ -1,0 +1,1337 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.0",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@maverickcer/error-cap!",
+  "docComment": "",
+  "name": "@maverickcer/error-cap",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@maverickcer/error-cap!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface",
+          "docComment": "/**\n * One check of one contract rule. `run` throws when the rule is broken and returns nothing when it holds, so a case\n * runs under any test framework, or through `runCases`.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConformanceCase<S> "
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "releaseTag": "Public",
+          "typeParameters": [
+            {
+              "typeParameterName": "S",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            }
+          ],
+          "name": "ConformanceCase",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase#id:member",
+              "docComment": "/**\n * Stable across releases and unique in its list.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly id: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "id",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "MethodSignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase#run:member(1)",
+              "docComment": "/**\n * Runs the check on a subject. Throws, or rejects, when the guarantee does not hold.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "run(subject: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "S"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<void>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isOptional": false,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 6
+              },
+              "releaseTag": "Public",
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "subject",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                }
+              ],
+              "name": "run"
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase#title:member",
+              "docComment": "/**\n * The guarantee, as one sentence.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly title: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "title",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ConformanceFailure:interface",
+          "docComment": "/**\n * A case that failed.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConformanceFailure "
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "releaseTag": "Public",
+          "name": "ConformanceFailure",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceFailure#check:member",
+              "docComment": "/**\n * The case id.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly check: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "check",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceFailure#message:member",
+              "docComment": "/**\n * What the implementation did.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly message: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "message",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ConformanceReport:interface",
+          "docComment": "/**\n * The result of running a list of cases. Assert that `failures` is empty.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConformanceReport "
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "releaseTag": "Public",
+          "name": "ConformanceReport",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceReport#failures:member",
+              "docComment": "/**\n * Every failed case.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly failures: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConformanceFailure",
+                  "canonicalReference": "@maverickcer/error-cap!ConformanceFailure:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "failures",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceReport#passed:member",
+              "docComment": "/**\n * True when every case passed.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly passed: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "passed",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@maverickcer/error-cap!CorpusText:type",
+          "docComment": "/**\n * A text of the corpus, written whole or in pieces so that no scanner reads the file as holding a secret.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type CorpusText = "
+            },
+            {
+              "kind": "Content",
+              "text": "string | readonly string[]"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/conformance/redaction.ts",
+          "releaseTag": "Public",
+          "name": "CorpusText",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!DATABASE_DRIVER_CASES:var",
+          "docComment": "/**\n * The rules of the {@link DatabaseErrorDriver} contract.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "DATABASE_DRIVER_CASES: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "DatabaseDriverSubject",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseDriverSubject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">[]"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "DATABASE_DRIVER_CASES",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!DatabaseDriverSubject:interface",
+          "docComment": "/**\n * A database driver and errors it is meant to classify.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DatabaseDriverSubject "
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "releaseTag": "Public",
+          "name": "DatabaseDriverSubject",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseDriverSubject#accepts:member",
+              "docComment": "/**\n * Errors the driver accepts, each with its own `code` string.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly accepts: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Readonly",
+                  "canonicalReference": "!Readonly:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, unknown>>[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "accepts",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseDriverSubject#driver:member",
+              "docComment": "/**\n * The driver to check.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly driver: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DatabaseErrorDriver",
+                  "canonicalReference": "@maverickcer/error-cap!~DatabaseErrorDriver:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "driver",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!ERROR_PARSER_CASES:var",
+          "docComment": "/**\n * The rules of the {@link ErrorParser} contract.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "ERROR_PARSER_CASES: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorParserSubject",
+              "canonicalReference": "@maverickcer/error-cap!ErrorParserSubject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">[]"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "ERROR_PARSER_CASES",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!ERROR_STORE_CASES:var",
+          "docComment": "/**\n * The rules of the {@link ErrorStore} contract. Each case needs a new, empty store.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "ERROR_STORE_CASES: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorStore",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorStore:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">[]"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "ERROR_STORE_CASES",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ErrorParserSubject:interface",
+          "docComment": "/**\n * A parser and at least one thrown value it is meant to recognize.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ErrorParserSubject "
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "releaseTag": "Public",
+          "name": "ErrorParserSubject",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ErrorParserSubject#accepts:member",
+              "docComment": "/**\n * Thrown values the parser accepts.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly accepts: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly unknown[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "accepts",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ErrorParserSubject#parser:member",
+              "docComment": "/**\n * The parser to check.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly parser: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ErrorParser",
+                  "canonicalReference": "@maverickcer/error-cap!~ErrorParser:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "parser",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!MESSAGE_RESOLVER_CASES:var",
+          "docComment": "/**\n * The rules of the {@link MessageResolver} contract.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "MESSAGE_RESOLVER_CASES: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "MessageResolver",
+              "canonicalReference": "@maverickcer/error-cap!~MessageResolver:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">[]"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "MESSAGE_RESOLVER_CASES",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!redactionCases:function(1)",
+          "docComment": "/**\n * The corpus as conformance cases, one for each input. Pick the families your redaction covers with `rules`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param corpus - The parsed `redaction-corpus.json`.\n *\n * @param rules - The families to check. All of them when left out.\n *\n * @returns The frozen case list, for `runCases`.\n *\n * @example\n * ```ts\n * import { redactionCases, runCases, type RedactionCorpus } from \"@maverickcer/error-cap/conformance\"\n *\n * declare const corpus: RedactionCorpus\n * declare const redact: (text: string, values: readonly string[]) => string\n * const report = await runCases(redactionCases(corpus, [\"url\", \"name\", \"value\"]), () => redact)\n * console.log(report.failures)\n * ```\n *\n * @defaultValue rules Every family in the corpus.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function redactionCases(corpus: "
+            },
+            {
+              "kind": "Reference",
+              "text": "RedactionCorpus",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpus:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", rules?: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly string[]"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "RedactionSubject",
+              "canonicalReference": "@maverickcer/error-cap!RedactionSubject:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">[]"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/conformance/redaction.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 10
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "corpus",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "rules",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "redactionCases"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!RedactionCorpus:interface",
+          "docComment": "/**\n * The shape of `@maverickcer/error-cap/redaction-corpus.json`.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface RedactionCorpus "
+            }
+          ],
+          "fileUrlPath": "src/conformance/redaction.ts",
+          "releaseTag": "Public",
+          "name": "RedactionCorpus",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpus#mustHide:member",
+              "docComment": "/**\n * Inputs from which every `hidden` string must be gone.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly mustHide: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "RedactionCorpusCase",
+                  "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "mustHide",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpus#mustKeep:member",
+              "docComment": "/**\n * Inputs that must come out unchanged.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly mustKeep: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "RedactionCorpusCase",
+                  "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "mustKeep",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase:interface",
+          "docComment": "/**\n * One input of `redaction-corpus.json`.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface RedactionCorpusCase "
+            }
+          ],
+          "fileUrlPath": "src/conformance/redaction.ts",
+          "releaseTag": "Public",
+          "name": "RedactionCorpusCase",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase#hidden:member",
+              "docComment": "/**\n * Strings that must not be left after redaction.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly hidden?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "CorpusText",
+                  "canonicalReference": "@maverickcer/error-cap!CorpusText:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "hidden",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase#id:member",
+              "docComment": "/**\n * Stable across releases and unique in the corpus.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly id: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "id",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase#rule:member",
+              "docComment": "/**\n * The family of rules: \"json\", \"url\", \"name\", \"shape\", \"value\" or \"view\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly rule: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "rule",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase#text:member",
+              "docComment": "/**\n * The input.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly text: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "CorpusText",
+                  "canonicalReference": "@maverickcer/error-cap!CorpusText:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "text",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!RedactionCorpusCase#values:member",
+              "docComment": "/**\n * The app's own secrets, for the policy's `values`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly values?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "readonly string[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "values",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@maverickcer/error-cap!RedactionSubject:type",
+          "docComment": "/**\n * The redaction under test: the text with its secrets replaced, given the app's own secrets.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type RedactionSubject = "
+            },
+            {
+              "kind": "Content",
+              "text": "(text: string, values: readonly string[]) => string"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/conformance/redaction.ts",
+          "releaseTag": "Public",
+          "name": "RedactionSubject",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!runCases:function(1)",
+          "docComment": "/**\n * Runs each case on a fresh subject.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs. Never throws for a broken subject.\n *\n * @param cases - A case list from this entry.\n *\n * @param create - Makes the subject for one case.\n *\n * @returns The failed cases.\n *\n * @example\n * ```ts\n * import { ERROR_STORE_CASES, runCases } from \"@maverickcer/error-cap/conformance\"\n * import { createErrorStore } from \"@maverickcer/error-cap\"\n *\n * const report = await runCases(ERROR_STORE_CASES, () => createErrorStore())\n * console.log(report.passed)\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function runCases<S>(cases: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<S>[]"
+            },
+            {
+              "kind": "Content",
+              "text": ", create: "
+            },
+            {
+              "kind": "Content",
+              "text": "() => S"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceReport",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceReport:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 7,
+            "endIndex": 11
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "cases",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "create",
+              "parameterTypeTokenRange": {
+                "startIndex": 5,
+                "endIndex": 6
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "S",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            }
+          ],
+          "name": "runCases"
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!SOURCE_READER_CASES:var",
+          "docComment": "/**\n * The rules of the `read` function given to `attachSourceSnippet`.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "SOURCE_READER_CASES: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConformanceCase",
+              "canonicalReference": "@maverickcer/error-cap!ConformanceCase:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "SourceSnippetOptions",
+              "canonicalReference": "@maverickcer/error-cap!~SourceSnippetOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "[\"read\"]>[]"
+            }
+          ],
+          "fileUrlPath": "src/conformance/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "SOURCE_READER_CASES",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        }
+      ]
+    }
+  ]
+}

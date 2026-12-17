@@ -1,0 +1,459 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.0",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@maverickcer/error-cap!",
+  "docComment": "",
+  "name": "@maverickcer/error-cap",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@maverickcer/error-cap!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!createValibotParser:function(1)",
+          "docComment": "/**\n * Recognizes Valibot issues (`kind`, `type`, `message`, optional `path`) without importing Valibot.\n * Each field gets its issue type as the problem code, so a client can show the text of `validation.<type>` in the\n * reader's language. Valibot's message and `received` texts, which can echo what the person typed, are kept only with\n * `diagnostics: \"full\"`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n * Every issue in the list must have Valibot's shape, or the parser does not match.\n *\n * @param options - The parser id and priority.\n *\n * @returns A parser for the `VALIDATION.INVALID_INPUT` identity, to pass to `createNormalizer` in `parsers`.\n *\n * @example\n * ```ts\n * import { createNormalizer } from \"@maverickcer/error-cap\"\n * import { createValibotParser } from \"@maverickcer/error-cap/valibot\"\n *\n * const normalizer = createNormalizer({ parsers: [createValibotParser()] })\n * const issues = [{ kind: \"validation\", type: \"min_value\", message: \"too low\", requirement: 13, path: [{ key: \"age\" }] }]\n * console.log(normalizer.normalize({ issues }).identity.code) // \"VALIDATION.INVALID_INPUT\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function createValibotParser(options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ValibotParserOptions",
+              "canonicalReference": "@maverickcer/error-cap!ValibotParserOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorParser",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorParser:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "VALIDATION_INVALID_INPUT",
+              "canonicalReference": "@maverickcer/error-cap!~VALIDATION_INVALID_INPUT:var"
+            },
+            {
+              "kind": "Content",
+              "text": ">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/valibot/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 7
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "createValibotParser"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!isMessageId:function(1)",
+          "docComment": "/**\n * True for a string that is a valid i18n message id: printable text of 1 to 500 characters with no control characters or outer whitespace.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "isMessageId: (value: "
+            },
+            {
+              "kind": "Content",
+              "text": "unknown"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "value",
+              "canonicalReference": "@maverickcer/error-cap!~value"
+            },
+            {
+              "kind": "Content",
+              "text": " is string"
+            }
+          ],
+          "fileUrlPath": "src/definitions/definitions.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 5
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "value",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "isMessageId"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!normalizeValibotIssues:function(1)",
+          "docComment": "/**\n * Normalizes Valibot issues, for example `result.issues` from `safeParse`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param issues - The Valibot issue list.\n *\n * @param options - Normalizer options. When `parsers` is not set, the Valibot parser is used.\n *\n * @returns The normalized error with the issues as public fields.\n *\n * @example\n * ```ts\n * import { normalizeValibotIssues } from \"@maverickcer/error-cap/valibot\"\n *\n * const issues = [{ kind: \"validation\", type: \"min_value\", message: \"too low\", requirement: 13, path: [{ key: \"age\" }] }]\n * const error = normalizeValibotIssues(issues)\n * console.log(error.identity.code) // \"VALIDATION.INVALID_INPUT\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function normalizeValibotIssues(issues: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly unknown[]"
+            },
+            {
+              "kind": "Content",
+              "text": ", options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizeOptions",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizeOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/valibot/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "issues",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "normalizeValibotIssues"
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!valibotMessages:var",
+          "docComment": "/**\n * The default English text for Valibot issues as a message catalog, one `validation.<type>` entry per issue type.\n * Spread it into your message map and add translations next to it.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "valibotMessages: "
+            },
+            {
+              "kind": "Reference",
+              "text": "MessageCatalog",
+              "canonicalReference": "@maverickcer/error-cap!~MessageCatalog:type"
+            }
+          ],
+          "fileUrlPath": "src/valibot/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "valibotMessages",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!ValibotParserOptions:interface",
+          "docComment": "/**\n * Options for {@link createValibotParser}.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ValibotParserOptions "
+            }
+          ],
+          "fileUrlPath": "src/valibot/index.ts",
+          "releaseTag": "Public",
+          "name": "ValibotParserOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ValibotParserOptions#id:member",
+              "docComment": "/**\n * The parser id, shown in diagnostics and used to find the parser in a registry.\n *\n * @defaultValue \"valibot\"\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly id?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "id",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!ValibotParserOptions#priority:member",
+              "docComment": "/**\n * The parser order. Parsers with a higher number run first.\n *\n * @defaultValue 60\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly priority?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "priority",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        }
+      ]
+    }
+  ]
+}

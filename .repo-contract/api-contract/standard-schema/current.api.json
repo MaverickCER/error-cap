@@ -1,0 +1,457 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.0",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@maverickcer/error-cap!",
+  "docComment": "",
+  "name": "@maverickcer/error-cap",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@maverickcer/error-cap!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!createStandardSchemaParser:function(1)",
+          "docComment": "/**\n * Creates a parser for a Standard Schema V1 failure result (`{ issues }`). It never imports or calls a validator.\n * Use it for any validator that follows the Standard Schema spec. The validator's message text stays in diagnostics.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n * Issues without a string `message` are skipped. A throwing `problemCode` is treated as returning undefined.\n *\n * @param options - The parser id, the priority and an optional function that gives each issue a problem code.\n *\n * @returns A parser for the `VALIDATION.INVALID_INPUT` identity, to pass to `createNormalizer` in `parsers`.\n *\n * @example\n * ```ts\n * import { createNormalizer } from \"@maverickcer/error-cap\"\n * import { createStandardSchemaParser } from \"@maverickcer/error-cap/standard-schema\"\n *\n * const normalizer = createNormalizer({ parsers: [createStandardSchemaParser()] })\n * const error = normalizer.normalize({ issues: [{ message: \"Required\", path: [\"email\"] }] })\n * console.log(error.identity.code) // \"VALIDATION.INVALID_INPUT\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function createStandardSchemaParser(options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "StandardSchemaParserOptions",
+              "canonicalReference": "@maverickcer/error-cap!StandardSchemaParserOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorParser",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorParser:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "VALIDATION_INVALID_INPUT",
+              "canonicalReference": "@maverickcer/error-cap!VALIDATION_INVALID_INPUT:var"
+            },
+            {
+              "kind": "Content",
+              "text": ">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/standard-schema/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 7
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "createStandardSchemaParser"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!normalizeValidationIssues:function(1)",
+          "docComment": "/**\n * Normalizes a list of Standard Schema issues, for example `result.issues`.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n *\n * @param issues - The issue list. Each issue needs a string `message` and may have a `path`.\n *\n * @param options - Normalizer options. When `parsers` is not set, the Standard Schema parser is used.\n *\n * @returns The normalized error with the issues as public fields.\n *\n * @example\n * ```ts\n * import { normalizeValidationIssues } from \"@maverickcer/error-cap/standard-schema\"\n *\n * const error = normalizeValidationIssues([{ message: \"Required\", path: [\"email\"] }])\n * console.log(error.identity.code) // \"VALIDATION.INVALID_INPUT\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function normalizeValidationIssues(issues: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly unknown[]"
+            },
+            {
+              "kind": "Content",
+              "text": ", options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizeOptions",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizeOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "NormalizedError",
+              "canonicalReference": "@maverickcer/error-cap!~NormalizedError:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/standard-schema/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "issues",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "normalizeValidationIssues"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!StandardSchemaParserOptions:interface",
+          "docComment": "/**\n * Options for {@link createStandardSchemaParser}.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface StandardSchemaParserOptions "
+            }
+          ],
+          "fileUrlPath": "src/standard-schema/index.ts",
+          "releaseTag": "Public",
+          "name": "StandardSchemaParserOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!StandardSchemaParserOptions#id:member",
+              "docComment": "/**\n * The parser id, shown in diagnostics and used to find the parser in a registry.\n *\n * @defaultValue \"standard-schema\"\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly id?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "id",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!StandardSchemaParserOptions#priority:member",
+              "docComment": "/**\n * The parser order. Parsers with a higher number run first.\n *\n * @defaultValue 50\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly priority?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "priority",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!StandardSchemaParserOptions#problemCode:member",
+              "docComment": "/**\n * Says what is wrong with a field, so the client can show a translated message by it. Receives the path and the\n * validator's message; return undefined for \"invalid\". The validator's text is never sent.\n *\n * @defaultValue undefined, so each field's code is \"invalid\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly problemCode?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(issue: {\n        readonly path: readonly (string | number)[];\n        readonly message: string;\n    }) => "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProblemCode",
+                  "canonicalReference": "@maverickcer/error-cap!~ProblemCode:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | undefined"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "problemCode",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!VALIDATION_INVALID_INPUT:var",
+          "docComment": "/**\n * The one validation definition that the Standard Schema and Valibot parsers return. Per-field problems are public fields.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "VALIDATION_INVALID_INPUT: "
+            },
+            {
+              "kind": "Content",
+              "text": "import(\"../definitions/definitions.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"VALIDATION\", \"INVALID_INPUT\">"
+            }
+          ],
+          "fileUrlPath": "src/standard-schema/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "VALIDATION_INVALID_INPUT",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 4
+          }
+        }
+      ]
+    }
+  ]
+}

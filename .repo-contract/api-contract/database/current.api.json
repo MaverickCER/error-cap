@@ -1,0 +1,671 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.0",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@maverickcer/error-cap!",
+  "docComment": "",
+  "name": "@maverickcer/error-cap",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@maverickcer/error-cap!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Function",
+          "canonicalReference": "@maverickcer/error-cap!createDatabaseErrorParser:function(1)",
+          "docComment": "/**\n * Creates a parser for structured driver errors from Postgres, SQLite or MySQL. SQL text, parameters and the\n * Postgres `detail` field are never read. Use it so a duplicate key becomes a stable, user-safe conflict error.\n *\n * @remarks\n *\n * Runtimes: any runtime with ES2022, no Node or DOM APIs.\n * Only the constraint, table and schema names go to diagnostics, as metadata. They never reach the public data.\n *\n * @param options - The driver to read and, optionally, the parser id and priority.\n *\n * @returns A parser to pass to `createNormalizer` in the `parsers` option.\n *\n * @throws\n *\n * TypeError when `driver` is missing, is not one of the three names, or is a driver that lacks a member.\n *\n * @example\n * ```ts\n * import { createNormalizer } from \"@maverickcer/error-cap\"\n * import { createDatabaseErrorParser } from \"@maverickcer/error-cap/database\"\n *\n * const normalizer = createNormalizer({ parsers: [createDatabaseErrorParser({ driver: \"postgres\" })] })\n * const failure = Object.assign(new Error(\"duplicate key\"), {\n *   code: \"23505\",\n *   severity: \"ERROR\",\n *   constraint: \"users_email_key\",\n * })\n * console.log(normalizer.normalize(failure).identity.code) // \"DATABASE.UNIQUE_VIOLATION\"\n * ```\n *\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function createDatabaseErrorParser(options: "
+            },
+            {
+              "kind": "Reference",
+              "text": "DatabaseParserOptions",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseParserOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorParser",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorParser:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "DatabaseDefinition",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseDefinition:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 7
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "createDatabaseErrorParser"
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@maverickcer/error-cap!DatabaseDefinition:type",
+          "docComment": "/**\n * The definitions the database parser can return.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type DatabaseDefinition = "
+            },
+            {
+              "kind": "Content",
+              "text": "(typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "databaseErrors",
+              "canonicalReference": "@maverickcer/error-cap!databaseErrors:var"
+            },
+            {
+              "kind": "Content",
+              "text": ")[keyof typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "databaseErrors",
+              "canonicalReference": "@maverickcer/error-cap!databaseErrors:var"
+            },
+            {
+              "kind": "Content",
+              "text": "]"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "releaseTag": "Public",
+          "name": "DatabaseDefinition",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 6
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@maverickcer/error-cap!DatabaseDriver:type",
+          "docComment": "/**\n * The database drivers whose error codes the parser understands.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type DatabaseDriver = "
+            },
+            {
+              "kind": "Content",
+              "text": "\"postgres\" | \"sqlite\" | \"mysql\""
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "releaseTag": "Public",
+          "name": "DatabaseDriver",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!DatabaseErrorDriver:interface",
+          "docComment": "/**\n * The contract for a database that is not built in: it says whether a driver error is its own and which of the\n * database definitions it means. Check an implementation with the cases in `@maverickcer/error-cap/conformance`.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DatabaseErrorDriver "
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "releaseTag": "Public",
+          "name": "DatabaseErrorDriver",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseErrorDriver#contract:member",
+              "docComment": "/**\n * The contract version.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly contract: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "1"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "contract",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "MethodSignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseErrorDriver#errorName:member(1)",
+              "docComment": "/**\n * The name in `databaseErrors` for a driver error, or undefined when the error is not this database's.\n *\n * @param code - The error's own `code` string.\n *\n * @param fields - The error's own data properties.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "errorName(code: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", fields: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ReadonlyMap",
+                  "canonicalReference": "!ReadonlyMap:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, unknown>"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "keyof typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "databaseErrors",
+                  "canonicalReference": "@maverickcer/error-cap!databaseErrors:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | undefined"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isOptional": false,
+              "returnTypeTokenRange": {
+                "startIndex": 6,
+                "endIndex": 9
+              },
+              "releaseTag": "Public",
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "code",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                },
+                {
+                  "parameterName": "fields",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 3,
+                    "endIndex": 5
+                  },
+                  "isOptional": false
+                }
+              ],
+              "name": "errorName"
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseErrorDriver#name:member",
+              "docComment": "/**\n * A lower-case name, used in the parser id and in diagnostics.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly name: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "name",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@maverickcer/error-cap!databaseErrors:var",
+          "docComment": "/**\n * The database definitions the parser can return: connection failure, unique and other constraint violations,\n * serialization failure, deadlock, resource exhaustion and busy.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "databaseErrors: "
+            },
+            {
+              "kind": "Reference",
+              "text": "Readonly",
+              "canonicalReference": "!Readonly:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<{\n    CONNECTION_FAILED: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"CONNECTION_FAILED\">;\n    UNIQUE_VIOLATION: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"UNIQUE_VIOLATION\">;\n    CONSTRAINT_VIOLATION: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"CONSTRAINT_VIOLATION\">;\n    SERIALIZATION_FAILURE: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"SERIALIZATION_FAILURE\">;\n    DEADLOCK: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"DEADLOCK\">;\n    RESOURCE_EXHAUSTED: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"RESOURCE_EXHAUSTED\">;\n    BUSY: import(\"../index.js\")."
+            },
+            {
+              "kind": "Reference",
+              "text": "ErrorDefinition",
+              "canonicalReference": "@maverickcer/error-cap!~ErrorDefinition:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<\"DATABASE\", \"BUSY\">;\n}>"
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "databaseErrors",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 17
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@maverickcer/error-cap!DatabaseParserOptions:interface",
+          "docComment": "/**\n * Options for {@link createDatabaseErrorParser}.\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DatabaseParserOptions "
+            }
+          ],
+          "fileUrlPath": "src/database/index.ts",
+          "releaseTag": "Public",
+          "name": "DatabaseParserOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseParserOptions#driver:member",
+              "docComment": "/**\n * The driver whose error codes to read. A bare SQLSTATE is ambiguous, so the caller names it.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly driver: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DatabaseDriver",
+                  "canonicalReference": "@maverickcer/error-cap!DatabaseDriver:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DatabaseErrorDriver",
+                  "canonicalReference": "@maverickcer/error-cap!DatabaseErrorDriver:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "driver",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseParserOptions#id:member",
+              "docComment": "/**\n * The parser id, shown in diagnostics and used to find the parser in a registry.\n *\n * @defaultValue `database.<driver>`, for example \"database.postgres\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly id?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "id",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@maverickcer/error-cap!DatabaseParserOptions#priority:member",
+              "docComment": "/**\n * The parser order. Parsers with a higher number run first.\n *\n * @defaultValue 80\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly priority?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "priority",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        }
+      ]
+    }
+  ]
+}

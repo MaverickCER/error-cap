@@ -1,0 +1,85 @@
+{
+  "entries": {
+    ".": {
+      "source": "src/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Normalize any thrown value into one typed, serializable error with a message id and a next step; plus tryCatch, localization and reports."
+    },
+    "./result": {
+      "source": "src/result-entry/index.ts",
+      "environment": "isomorphic, zero deps, ES2020, no normalizer",
+      "tier": "Experimental",
+      "purpose": "Pairs, definitions, redaction and the guarded call for code that must stay small, such as a browser bundle."
+    },
+    "./http": {
+      "source": "src/http/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Turn an error into an HTTP response description or an RFC 9457 problem details object, public data only."
+    },
+    "./stripe": {
+      "source": "src/stripe/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Recognize Stripe errors from SDK objects or raw bodies and map them to error definitions with next steps."
+    },
+    "./fetch": {
+      "source": "src/fetch/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Recognize network failures and HTTP error responses from fetch and undici, by code and status."
+    },
+    "./database": {
+      "source": "src/database/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Recognize PostgreSQL, MySQL and SQLite errors by code and map them to error definitions."
+    },
+    "./conformance": {
+      "source": "src/conformance/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Case lists that check your own parser, database driver, message resolver, error store or source reader against its contract, in any test framework."
+    },
+    "./standard-schema": {
+      "source": "src/standard-schema/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Turn Standard Schema validation issues into field problems with message ids."
+    },
+    "./valibot": {
+      "source": "src/valibot/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Turn Valibot issues into localized field messages without importing Valibot."
+    },
+    "./tooling": {
+      "source": "src/tooling/",
+      "environment": "isomorphic, zero deps",
+      "tier": "Experimental",
+      "purpose": "Plan the error report files, parse the report arguments and compare a plan with what is on disk, all as pure functions."
+    },
+    "./redaction-corpus.json": {
+      "source": "redaction-corpus.json",
+      "environment": "any, data only",
+      "tier": "Experimental",
+      "purpose": "Strings a redaction rule must hide and strings it must keep, for another package to test its own rule against."
+    },
+    "./node": {
+      "source": "src/node/",
+      "environment": "Node.js",
+      "tier": "Experimental",
+      "purpose": "Attach the source snippet around the failing line, from the text your read function returns."
+    },
+    "./docs": {
+      "source": "src/docs/",
+      "environment": "Node.js build tool (needs the typescript peer)",
+      "tier": "Experimental",
+      "purpose": "Keep the @error lines of TypeDoc comments in step with your error definitions (also the error-cap docs command)."
+    }
+  },
+  "dependencies": {
+    "typescript": "Optional peer, used only by the build-time `npx @maverickcer/error-cap docs` command to read exported function types."
+  }
+}

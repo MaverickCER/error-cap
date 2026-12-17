@@ -1,0 +1,24 @@
+# Records benchmark results after a merge. `BenchmarkCoverage` in strict CI reads the committed
+# benchmarks/error-handling/results.json, and only CI writes it. The reusable workflow measures the merge
+# commit and opens a pull request with the results. It records nothing for a merge that touches neither
+# `src/` nor the suite, and nothing for a commit without a parent.
+# It tries to dispatch `ci.yml` on that pull request. This repository's gate is `contract.yml`, so run the
+# Contract workflow on the results branch by hand, then merge.
+name: Benchmark record
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  record:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    uses: MaverickCER/internal-package-contract/.github/workflows/benchmark-record.yml@76d1b66571db3c0970869106b3e8ac96b3cf017a # v0.21.0
+    with:
+      suites: |
+        Error handling|benchmarks/error-handling|benchmarks/history/error-handling.json

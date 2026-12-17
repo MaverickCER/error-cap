@@ -1,0 +1,15 @@
+{
+  "type": "about:blank",
+  "title": "Payment Required",
+  "status": 402,
+  "detail": "The payment could not be completed.",
+  "code": "STRIPE.INSUFFICIENT_FUNDS",
+  "category": "payment",
+  "messageId": "stripe.insufficient_funds",
+  "nextStep": {
+    "action": "use-another-method"
+  },
+  "retryable": false
+}
+402 application/json; charset=utf-8
+false

@@ -1,0 +1,293 @@
+{
+  "name": "@maverickcer/error-cap",
+  "version": "0.0.0",
+  "description": "Zero-dependency, runtime-agnostic error normalization, default-deny client output, localization and troubleshooting.",
+  "keywords": [],
+  "homepage": "https://github.com/MaverickCER/error-cap#readme",
+  "bugs": {
+    "url": "https://github.com/MaverickCER/error-cap/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaverickCER/error-cap.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "MaverickCER",
+    "url": "https://github.com/MaverickCER"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./result": {
+      "import": {
+        "types": "./dist/result.d.ts",
+        "default": "./dist/result.js"
+      },
+      "require": {
+        "types": "./dist/result.d.cts",
+        "default": "./dist/result.cjs"
+      }
+    },
+    "./http": {
+      "import": {
+        "types": "./dist/http.d.ts",
+        "default": "./dist/http.js"
+      },
+      "require": {
+        "types": "./dist/http.d.cts",
+        "default": "./dist/http.cjs"
+      }
+    },
+    "./stripe": {
+      "import": {
+        "types": "./dist/stripe.d.ts",
+        "default": "./dist/stripe.js"
+      },
+      "require": {
+        "types": "./dist/stripe.d.cts",
+        "default": "./dist/stripe.cjs"
+      }
+    },
+    "./fetch": {
+      "import": {
+        "types": "./dist/fetch.d.ts",
+        "default": "./dist/fetch.js"
+      },
+      "require": {
+        "types": "./dist/fetch.d.cts",
+        "default": "./dist/fetch.cjs"
+      }
+    },
+    "./database": {
+      "import": {
+        "types": "./dist/database.d.ts",
+        "default": "./dist/database.js"
+      },
+      "require": {
+        "types": "./dist/database.d.cts",
+        "default": "./dist/database.cjs"
+      }
+    },
+    "./conformance": {
+      "import": {
+        "types": "./dist/conformance.d.ts",
+        "default": "./dist/conformance.js"
+      },
+      "require": {
+        "types": "./dist/conformance.d.cts",
+        "default": "./dist/conformance.cjs"
+      }
+    },
+    "./standard-schema": {
+      "import": {
+        "types": "./dist/standard-schema.d.ts",
+        "default": "./dist/standard-schema.js"
+      },
+      "require": {
+        "types": "./dist/standard-schema.d.cts",
+        "default": "./dist/standard-schema.cjs"
+      }
+    },
+    "./valibot": {
+      "import": {
+        "types": "./dist/valibot.d.ts",
+        "default": "./dist/valibot.js"
+      },
+      "require": {
+        "types": "./dist/valibot.d.cts",
+        "default": "./dist/valibot.cjs"
+      }
+    },
+    "./tooling": {
+      "import": {
+        "types": "./dist/tooling.d.ts",
+        "default": "./dist/tooling.js"
+      },
+      "require": {
+        "types": "./dist/tooling.d.cts",
+        "default": "./dist/tooling.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    },
+    "./docs": {
+      "import": {
+        "types": "./dist/docs.d.ts",
+        "default": "./dist/docs.js"
+      },
+      "require": {
+        "types": "./dist/docs.d.cts",
+        "default": "./dist/docs.cjs"
+      }
+    },
+    "./redaction-corpus.json": "./redaction-corpus.json",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "result": [
+        "dist/result.d.ts"
+      ],
+      "http": [
+        "dist/http.d.ts"
+      ],
+      "stripe": [
+        "dist/stripe.d.ts"
+      ],
+      "fetch": [
+        "dist/fetch.d.ts"
+      ],
+      "database": [
+        "dist/database.d.ts"
+      ],
+      "standard-schema": [
+        "dist/standard-schema.d.ts"
+      ],
+      "valibot": [
+        "dist/valibot.d.ts"
+      ],
+      "tooling": [
+        "dist/tooling.d.ts"
+      ],
+      "node": [
+        "dist/node.d.ts"
+      ],
+      "docs": [
+        "dist/docs.d.ts"
+      ],
+      "conformance": [
+        "dist/conformance.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "/*.md",
+    "redaction-corpus.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsup && tsc -p tsconfig.build.json && node scripts/emit-dts-shims.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "asvs:sync": "node scripts/asvs-render.mjs",
+    "asvs:check": "node scripts/asvs-render.mjs --check",
+    "docs:api": "typedoc",
+    "docs:api:report": "typedoc --options typedoc.markdown.json --plugin typedoc-plugin-markdown --plugin ./scripts/typedoc-minimatch.mjs",
+    "docs:env": "internal-package-contract env",
+    "contract": "internal-package-contract",
+    "version": "changeset version && npm install --package-lock-only --ignore-scripts && npm run build && internal-package-contract update-baseline",
+    "release": "changeset publish",
+    "benchmark": "node node_modules/internal-package-contract/scripts/benchmark/run-suite.mjs benchmarks/error-handling/suite.mjs",
+    "benchmark:check": "node node_modules/internal-package-contract/scripts/benchmark/run-suite.mjs benchmarks/error-handling/suite.mjs --check",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run size && npm run verify:readme-example && npm run test:coverage",
+    "prepublishOnly": "npm run verify",
+    "test:browser": "node test/runtimes/browser-smoke.mjs",
+    "test:runtimes": "node test/runtimes/smoke.mjs && bun test/runtimes/smoke.mjs && deno run -A test/runtimes/smoke.mjs",
+    "size": "tsup --config tsup.size.config.ts && internal-package-contract tool size",
+    "verify:readme-example": "node scripts/check-readme-example-fresh.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^5.0.3",
+    "acorn": "8.19.2",
+    "esbuild": "0.27.7",
+    "eslint": "^10.9.0",
+    "eslint-config-prettier": "10.1.8",
+    "internal-package-contract": "github:MaverickCER/internal-package-contract#v0.21.0",
+    "prettier": "3.9.9",
+    "tsup": "^8.0.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "4.13.1",
+    "typescript": "^6.0.3",
+    "typescript-5-4": "npm:typescript@5.4.5",
+    "typescript-eslint": "^8.65.0",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "internal-package-contract": {
+    "copies": [
+      "benchmark-budgets",
+      "code-of-conduct",
+      "editorconfig",
+      "reading-benchmarks",
+      "releasing",
+      "support",
+      "typedoc-markdown",
+      "writing-benchmarks"
+    ],
+    "apiTargets": {
+      "./result": "src/result-entry/index.ts",
+      "./tooling": "src/tooling/index.ts",
+      "./conformance": "src/conformance/index.ts"
+    }
+  },
+  "overrides": {
+    "adm-zip": "0.6.1",
+    "minimatch@>=7.0.0 <11.0.11": "^11.0.11",
+    "typedoc": {
+      "minimatch": "^11.0.11"
+    }
+  },
+  "bin": {
+    "error-cap": "./dist/cli.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.4"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "maverickcer": {
+    "owners": [
+      "MaverickCER"
+    ],
+    "securityContact": "https://github.com/MaverickCER/error-cap/security/advisories/new",
+    "supportPeriod": "latest minor",
+    "dataHandled": "none stored",
+    "environmentNames": [],
+    "defaultsReference": "specs/defaults.md",
+    "database": "none",
+    "tooling": [
+      "docs",
+      "report"
+    ]
+  }
+}

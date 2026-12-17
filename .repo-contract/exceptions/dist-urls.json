@@ -1,0 +1,38 @@
+{
+  "exceptions": [
+    {
+      "id": "dist-url:https://[a-z0-9",
+      "version": 2,
+      "justification": "URL, not a destination: in src/gitleaks-rules/gitleaks-rules.generated.ts it is the start of a pattern that is compiled into a RegExp and only matched against text; nothing passes it to a network call. No individual reviewed it.",
+      "alternatives": "Drop the rule: connection links with a password would pass unredacted. Assemble the pattern from parts at run time: the text still ships once minification keeps the parts, and the generated module stops matching its source.",
+      "attempted": "Checked that the string occurs only inside a generated secret pattern and that the drift check regenerates it from the pinned source.",
+      "constraint": "The secret pattern has to contain the scheme it matches.",
+      "exceptionType": "platform-or-vendor-constraint",
+      "expires": "",
+      "method": "policy-rule",
+      "remediation": "None while the rule is part of the generated set.",
+      "residualRisk": "One informational supply-chain alert about a URL-like string; nothing is fetched.",
+      "revisitWhen": "The scanner stops reporting URL strings, or the rule leaves the pinned source.",
+      "ruleBroken": "DistNoUrls: no scheme-prefixed URL may ship in the build output unexplained (Socket.dev urlStrings alert).",
+      "url": "https://[a-z0-9",
+      "whyPreferable": "Hiding credentials in links is worth one informational alert."
+    },
+    {
+      "id": "dist-url:https://maverickcer.github.io/error-cap/errors",
+      "version": 2,
+      "justification": "URL, a documentation link. It is the default `docs` address of the built-in definitions, set in src/definitions/definitions.ts, written into `diagnostics.docs` and the generated report as text and never fetched by the package. No individual reviewed it.",
+      "alternatives": "Ship no default address: every error would then have no docs link unless the app passed one, and the generated pages for the CORE codes would have nowhere to be linked from. Build the address at run time from parts: the string still ships in the output once assembled.",
+      "attempted": "Checked that the address is used only as a default value in `ERROR_DOCS_BASE` and that an app overrides it through `docsBase`, `docs` or `normalizeErrorsBaseUrl`.",
+      "constraint": "The pages of the package's own error codes are published at this address, so the address has to be named once in the shipped code.",
+      "exceptionType": "platform-or-vendor-constraint",
+      "expires": "",
+      "method": "policy-rule",
+      "remediation": "None while the CORE definitions carry a documentation link.",
+      "residualRisk": "One informational supply-chain alert about a URL string literal; nothing is fetched and no behaviour depends on it.",
+      "revisitWhen": "Socket stops reporting urlStrings, or the CORE definitions stop carrying a documentation link.",
+      "ruleBroken": "DistNoUrls: no scheme-prefixed URL may ship in the build output unexplained (Socket.dev urlStrings alert).",
+      "url": "https://maverickcer.github.io/error-cap/errors",
+      "whyPreferable": "A working documentation link on every error is worth one informational alert."
+    }
+  ]
+}

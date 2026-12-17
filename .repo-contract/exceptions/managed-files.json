@@ -1,0 +1,30 @@
+{
+  "exceptions": [
+    {
+      "id": "managed-file:.github/workflows/release.yml",
+      "version": 2,
+      "path": ".github/workflows/release.yml",
+      "justification": "The caller passes roll-floating-major-tag: false, as the template's own comment directs for an npm-only package with no action.yml. No individual reviewed it.",
+      "ruleBroken": "A managed workflow must match the template.",
+      "attempted": "Uncommenting the template's with block, which the check reads as a difference in meaning.",
+      "constraint": "The reusable workflow's input defaults to true and only the caller can set it.",
+      "whyPreferable": "Leaving the default on would move a floating major git tag that nothing in this package consumes.",
+      "residualRisk": "A later change to the template's release caller is not applied here without a manual merge.",
+      "revisitWhen": "The template's release caller changes, or this package gains an action.yml.",
+      "expires": ""
+    },
+    {
+      "id": "managed-file:RELEASING.md",
+      "version": 2,
+      "justification": "The copy states what this package does: no floating major tag, no action.yml, and a contract workflow named contract.yml that the release workflow does not dispatch. No individual reviewed it.",
+      "path": "RELEASING.md",
+      "ruleBroken": "A managed copy matches the standard byte for byte.",
+      "attempted": "Keeping the standard's text, which describes a floating tag, an action.yml and a dispatched CI run that this package does not have.",
+      "constraint": "The copy has no per-package values for those parts.",
+      "whyPreferable": "A maintainer following false release steps would look for a tag and a CI run that never appear.",
+      "residualRisk": "A later change to the standard's release guide is not applied here without a manual merge.",
+      "revisitWhen": "The standard's release guide covers a package without a floating tag or a ci.yml, or this package gains them.",
+      "expires": ""
+    }
+  ]
+}
