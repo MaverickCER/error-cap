@@ -1,6 +1,6 @@
 {
   "name": "@maverickcer/error-cap",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency, runtime-agnostic error normalization, default-deny client output, localization and troubleshooting.",
   "keywords": [],
   "homepage": "https://github.com/MaverickCER/error-cap#readme",

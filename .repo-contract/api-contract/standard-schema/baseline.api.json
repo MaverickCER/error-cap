@@ -430,7 +430,7 @@
             },
             {
               "kind": "Content",
-              "text": "import(\"../definitions/definitions.js\")."
+              "text": "import(\"../index.js\")."
             },
             {
               "kind": "Reference",
