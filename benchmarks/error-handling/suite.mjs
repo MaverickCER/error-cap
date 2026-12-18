@@ -4,6 +4,10 @@
 // Run:    npm run benchmark          (full ladder, writes results.json and BENCHMARKS.md)
 //         Add the --quick flag through npm for a smoke test. Never commit its output.
 //         npm run benchmark:check    (validates the documentation only; fast, runs in CI)
+//
+// Recorded figures: after a merge that touches `src/` or this folder, the Benchmark record workflow runs the suite
+// on the merge commit and opens a pull request with results.json, BENCHMARKS.md and the history. Merge that pull
+// request; it is the only way figures reach the repository.
 
 import { defineSuite } from "internal-package-contract/benchmark"
 // Import the package the way a consumer does (its built entry point), never a source path.
