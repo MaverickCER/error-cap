@@ -1,9 +1,9 @@
 {
   "packageName": "@maverickcer/error-cap",
-  "packageVersion": "0.0.0",
+  "packageVersion": "0.1.0",
   "apiExtractorVersion": "7.61.0",
   "apiJsonSchemaVersion": 1011,
   "apiJsonHash": "c20ed8a6af078b4b64895104b74a9632b6f137e9df8f7708aa9bae923ce6ff2a",
   "dtsHash": "30b74e5b7498e53174dc67b395c684dc9e92b53568b83e4597d9b337f3f6aaaf",
-  "generatedAt": "2026-12-17T00:25:41.012Z"
+  "generatedAt": "2026-12-19T21:21:50.792Z"
 }
