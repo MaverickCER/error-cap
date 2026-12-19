@@ -1,6 +1,19 @@
 {
   "exceptions": [
     {
+      "id": "managed-file:.github/workflows/contract.yml",
+      "version": 2,
+      "path": ".github/workflows/contract.yml",
+      "justification": "The caller splits the Mutation check into parallel slice jobs and judges their merged report in the contract job. A full run took 3.5 hours on the maintainer's machine, and one hosted job was cut off at GitHub's six-hour limit (Contract run 50390901647). Nothing is skipped or waived. No individual reviewed it.",
+      "ruleBroken": "A managed workflow must match the template.",
+      "attempted": "Running the whole contract, Mutation included, in the template's single contract job.",
+      "constraint": "About 11,500 mutants took 3.5 hours on the maintainer's machine. One hosted job did not finish inside GitHub's six-hour limit. The template has no sharded form.",
+      "whyPreferable": "A single job is cut off at six hours and fails. Each slice is expected to be far shorter, and the full Mutation policy still judges the merged report.",
+      "residualRisk": "A later change to the template's contract workflow is not applied here without a manual merge, and every pull request runs all 16 slices because no --scope is used.",
+      "revisitWhen": "The template gains a sharded form, or the mutant count falls so that one job fits.",
+      "expires": ""
+    },
+    {
       "id": "managed-file:.github/workflows/release.yml",
       "version": 2,
       "path": ".github/workflows/release.yml",
