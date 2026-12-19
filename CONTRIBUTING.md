@@ -3,8 +3,8 @@
 ## Before you start
 
 - `npm ci`, then `npm run contract`: the full gate CI runs on a push to main. Pre-push runs it without
-  Coverage, Crap and Mutation; a pull request runs the subset the change can reach (`--scope auto`), so
-  the full run is the push to main after the merge.
+  Coverage, Crap and Mutation; a pull request runs the whole contract too: mutation testing is split into 16
+  parallel jobs (`mutation-shard`) and the contract judges their merged report.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and carry no
   `Co-Authored-By` trailer; commitlint on `commit-msg` and the `Commits` check reject both. `git commit`
   picks up `.gitmessage` as a template once `internal-package-contract init` has run.

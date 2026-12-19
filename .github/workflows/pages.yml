@@ -1,16 +1,57 @@
-# Publishes the documentation site on every push to main: the error pages, the API reference, and the figures the
-# coverage and mutation badges read. It calls the shared deploy workflow of internal-package-contract.
+# Publishes the documentation site after the Contract workflow succeeds on a push to main.
+# It builds the error pages, the API reference and the figures the coverage and mutation badges read.
+# It calls the shared deploy workflow of internal-package-contract.
+#
+# It starts only when the Contract workflow has finished successfully on a push to main, and a Contract run
+# that failed publishes nothing. The mutation badge is built from the merged mutation report that run
+# already paid for (artifact `mutation-merged`, kept 30 days); this workflow never mutates.
+#
+# To publish again by hand, re-run this workflow's last run within 30 days. There is no manual start.
+# The deploy job checks out the default branch, so if another push lands in between, the pages can be
+# one commit newer than the badge.
 name: Pages
 
 on:
-  push:
+  workflow_run:
+    workflows: [Contract]
+    types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 permissions: {}
 
 jobs:
+  mutation-badge:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Reads the artifact of the Contract run that started this one.
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mutation-merged
+          path: reports/merged
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: node node_modules/internal-package-contract/scripts/run-mutation-badge.mjs --report reports/merged/mutation.json --out docs/mutation-badge.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-mutation-badge
+          path: docs/mutation*.json
+          retention-days: 1
+          if-no-files-found: error
+
   deploy:
+    needs: [mutation-badge]
     permissions:
       contents: read
       pages: write
@@ -18,12 +59,11 @@ jobs:
     uses: MaverickCER/internal-package-contract/.github/workflows/deploy-pages-typedoc.yml@76d1b66571db3c0970869106b3e8ac96b3cf017a # v0.21.0
     with:
       node-version: "24"
+      content-artifact-name: pages-mutation-badge
       docs-script: docs:api
       badges-script: >-
         npm run build &&
         npm run test:coverage &&
         npm run size -- --json coverage/size-summary.json &&
         npx --no-install internal-package-contract tool badges &&
-        npx --no-install internal-package-contract --checks Mutation &&
-        node node_modules/internal-package-contract/scripts/run-mutation-badge.mjs &&
         node scripts/build-error-pages.mjs
