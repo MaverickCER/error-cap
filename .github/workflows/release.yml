@@ -43,6 +43,7 @@ jobs:
     # Pinned by commit SHA, never a branch: whoever can push to that branch could otherwise publish this
     # package. `dependency-pin-sync` moves the SHA together with the devDependency.
     uses: MaverickCER/internal-package-contract/.github/workflows/release-npm-changesets.yml@76d1b66571db3c0970869106b3e8ac96b3cf017a # v0.21.0
-    # An npm-only package (no action.yml to version), so a successful release pushes no floating major tag.
-    with:
-      roll-floating-major-tag: false
+    # An npm-only package (no action.yml to version) uncomments this, so a successful
+    # release does not push an unwanted floating major tag.
+    # with:
+    #   roll-floating-major-tag: false
